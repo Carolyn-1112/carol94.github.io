@@ -1,0 +1,472 @@
+body{
+    background-color: white;
+    margin: 0;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*navigation*/
+.main-nav{
+    background-color: #003249;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    height: 50px;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+.nav-logo{
+    font-weight: bold;
+    font-size: 16px;
+}
+
+nav a{
+    padding: 12px 16px;
+    display: inline-block;
+    color: azure;
+}
+nav a:hover{
+    background-color: #007EA7;
+    color: #CCDBDC;
+}
+
+/*header*/
+h1{
+    text-align: center;
+    background-color: #CCDBDC;
+    color: #007EA7;
+    height: 200px;
+    margin: 0% ;
+    padding: 45px;
+    font-style: italic;
+    line-height: 1.6;
+}
+.content{
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 40px;
+}
+/*section1*/
+.profile{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    max-width: 800px;
+    margin: 40px auto 20px;
+
+}
+
+
+
+/* 左邊圓形照片 */
+.profile-photo {
+  width: 220px;
+  height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-photo img {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 右邊基本資料 */
+.profile-card {
+  background-color: #9AD1D4;
+  padding: 20px 30px;
+  border-radius: 10px;
+  flex: 1;                  
+  max-width: 380px;         
+  text-align: left;
+}
+
+.profile-card h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #003249;
+}
+
+.profile-card ul {
+  margin: 10px;
+  padding-left: 15px;  
+  line-height: 1.9;     
+}
+.card h3{
+    margin-top: 60px;
+    margin-bottom: 20px;
+    color: #003249;
+}
+.card p{
+    margin: 3;
+    line-height: 1.6;
+    text-indent: 4%;
+}
+
+/*section2*/
+
+
+.ability-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  column-gap: 40px;
+  row-gap: 32px;
+  justify-items:center;
+}
+
+.ability-item {
+  flex: 1 1 120px;
+  text-align: center;
+}
+
+
+.circle {
+  --value: 0deg; /* 預設，會被下面 p90、p75 覆蓋 */
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background:
+    conic-gradient(#007E7A 0 var(--value), #e0ecec var(--value) 360deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px;
+  position: relative;
+  font-weight: bold;
+  color: #003249;
+}
+
+
+.circle::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  background-color: #CCDBDC;  /* 跟卡片顏色一致 */
+  border-radius: 50%;
+}
+
+
+.circle span {
+  position: relative;
+  z-index: 1;
+}
+
+
+.p90 { --value: 324deg; }  /* 90% */
+.p85 { --value: 306deg; }  /* 85% */
+.p80 { --value: 288deg; }  /* 80% */
+.p75 { --value: 270deg; }  /* 75% */
+
+
+.ability-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* ===== 能力 + 專業技能 外框 ===== */
+.skills {
+  max-width: 900px;
+  margin: 60px auto;
+  background-color: #9AD1D4;   /* 外面那層淺藍綠 */
+  border-radius: 18px;
+  padding: 10px;
+}
+
+/* 左右並排 */
+.skills-inner {
+  display: flex;
+  gap: 30px;
+}
+
+/* 左右兩個小卡片：背景、圓角都一樣 */
+.skills-left,
+.skills-right {
+  flex: 1;
+  background-color: #CCD8DC;   /* 裡面較淺的藍綠 */
+  border-radius: 16px;
+  padding: 10px 24px;
+}
+
+.skills-left h3,
+.skills-right h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: #003249;
+}
+
+/* ===== 左邊四個圓圈 ===== */
+.circle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);  /* 上面兩個、下面兩個 */
+  row-gap: 24px;
+  column-gap: 32px;
+  justify-items: center;
+}
+
+.circle-item p {
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* 圓圈本體 */
+.circle {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #007f7f;
+  background:
+    conic-gradient(#007f7f calc(var(--percent) * 360deg),
+                   #e6f2f2 0);   /* 依照 --percent 畫圓環 */
+}
+
+/* ===== 右邊 bar 條 ===== */
+.bar-item {
+  margin-bottom: 14px;
+}
+
+.bar-item span {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.bar {
+  width: 100%;
+  height: 8px;
+  background-color: #eeeeee;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background-color: #003249;
+  border-radius: 6px;
+  transition: width 1s ease-out;   /* 讓寬度變化有動畫 */
+}
+
+
+
+/*經驗活動區*/
+.exp-section {
+  display: flex;
+  gap: 15px;            
+  max-width: 900px;
+  margin: 60px auto 20px; 
+  background-color: #9AD1D4; 
+  padding: 10px;
+  border-radius: 10px;
+}
+
+
+.exp-card {
+  flex: 1;
+  background-color: #CCDBDC; 
+  border-radius: 12px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+
+.exp-card img {
+  width: 100%;
+  height: 150px;        
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease;   
+  cursor: pointer;
+}
+
+
+.exp-card h3 {
+  margin: 4px 0 8px 0;
+}
+.exp-card h3 a{
+    color: #003249;
+}
+.exp-card p {
+  margin: 0;
+  font-size: 13;
+  line-height: 1.6;
+}
+.exp-card:hover img {
+  transform: scale(1.08);  
+}          
+
+@media (max-width: 800px) {
+  .exp-section {
+    flex-direction: column;
+  }
+}
+/* ===== 聯絡表單區塊 ===== */
+
+.contact-section {
+  max-width: 800px;
+  margin: 70px auto 40px;
+  background-color: #9AD1D4;
+  padding: 30px;
+  border-radius: 16px;
+}
+
+.contact-section h2 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #003249;
+}
+
+.contact-section p {
+  margin-top: 0;
+  margin-bottom: 20px;
+  line-height: 1.6;
+  color: #003249;
+}
+
+/* 表單排版 */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row label {
+  margin-bottom: 4px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: #003249;
+}
+
+/* 輸入框樣式 */
+.contact-form input,
+.contact-form textarea {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #cccccc;
+  font-size: 0.95rem;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+/* 聚焦時的外觀 */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #007EA7;
+  box-shadow: 0 0 4px rgba(0, 126, 167, 0.4);
+}
+
+/* 送出按鈕 */
+.contact-btn {
+  margin-top: 8px;
+  align-self: flex-start;
+  padding: 10px 18px;
+  border-radius: 20px;
+  border: none;
+  background-color: #007EA7;
+  color: white;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.contact-btn:hover {
+  background-color: #005f7a;
+  transform: translateY(-1px);
+}
+
+
+
+/*footer*/
+
+footer {
+  background-color: #003249;   
+  color: aliceblue;            
+  text-align: center;
+  padding: 16px 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+.footer-contact p {
+  margin: 2px 0;
+}
+
+
+.footer-title {
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+
+.footer-copy {
+  margin-top: 8px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+
+/*Top按鈕
+.back-to-top{
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    padding: 15px 15px;
+    border-radius: 50%;
+    color: white;
+    background-color: #007EA7;
+}
+*/
+/* Top 按鈕：位置固定 */
+.back-to-top {
+    position: fixed;
+    right: 40px;
+    bottom: 40px;
+    background-color: #4A90A2;
+    color: white;
+    padding: 14px 18px;
+    border-radius: 50%;
+    font-size: 16px;
+    text-decoration: none;
+    transition: transform .3s ease, box-shadow .3s ease;
+    
+    /* 讓按鈕一開始就有小跳動效果 */
+    animation: bounce 1.8s infinite;
+}
+
+/* 滑鼠移到按鈕上會稍微變大 */
+.back-to-top:hover {
+    transform: scale(1.18);
+    box-shadow: 0 0 12px rgba(0,0,0,0.25);
+}
+
+/* 小跳動動畫 */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
